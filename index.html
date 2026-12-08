@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MiMercado Perú – Supermercado online</title>
+<meta name="claude:search" content="Tienda de supermercado online en soles peruanos con catálogo por categorías, buscador, carrito de compras y pago simulado con Yape, Plin, tarjeta o contra entrega. Similar a Plaza Vea, Wong o Tottus. Diseño en rojo y amarillo.">
+<meta name="description" content="Compra abarrotes, frutas, lácteos, carnes y más en MiMercado Perú. Paga con Yape, Plin, tarjeta o contra entrega.">
+<style>
+:root{--red:#d71920;--red-d:#a8100f;--yel:#ffc928;--bg:#f6f4f1;--card:#fff;--ink:#231f20;--mut:#6b6466;--line:#e6e1dd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1819;--card:#262223;--ink:#f3eeee;--mut:#b3a9ab;--line:#3b3536;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1819;--card:#262223;--ink:#f3eeee;--mut:#b3a9ab;--line:#3b3536;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito Sans","Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.top{background:var(--red);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+.top .in{max-width:1180px;margin:auto;display:flex;gap:14px;align-items:center;padding:10px 16px}
+.logo{font-weight:900;font-size:1.45rem;letter-spacing:-.5px;white-space:nowrap}
+.logo span{background:var(--yel);color:var(--red-d);padding:0 7px;border-radius:6px;margin-left:3px}
+.search{flex:1;display:flex;min-width:0}
+.search input{flex:1;min-width:0;border:0;border-radius:8px 0 0 8px;padding:11px 14px;background:#fff;color:#231f20}
+.search button{border:0;background:var(--yel);color:#231f20;font-weight:800;padding:0 16px;border-radius:0 8px 8px 0}
+.cartbtn{background:#fff;color:var(--red-d);border:0;border-radius:8px;padding:10px 14px;font-weight:800;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.cartbtn b{background:var(--red);color:#fff;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.78rem;padding:0 5px}
+.strip{background:var(--yel);color:#231f20;text-align:center;font-weight:700;font-size:.9rem;padding:6px 12px}
+main{max-width:1180px;margin:auto;padding:16px}
+.hero{background:linear-gradient(120deg,var(--red) 55%,var(--red-d));color:#fff;border-radius:16px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;overflow:hidden}
+.hero h1{margin:0 0 6px;font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.1}
+.hero p{margin:0 0 14px;max-width:46ch}
+.hero .cta{background:var(--yel);color:#231f20;border:0;border-radius:8px;padding:11px 20px;font-weight:800}
+.hero .big{font-size:4.5rem;line-height:1}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:16px 0 6px;scrollbar-width:thin}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;white-space:nowrap;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:10px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;position:relative}
+.p .img{height:110px;display:grid;place-items:center;font-size:3.6rem;background:var(--bg);border-radius:8px;margin-bottom:10px}
+.tag{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:99px}
+.p h3{margin:0;font-size:.95rem;line-height:1.25;min-height:2.4em}
+.p small{color:var(--mut)}
+.price{margin:8px 0 10px;display:flex;gap:8px;align-items:baseline}
+.price b{font-size:1.2rem;color:var(--red)}
+.price s{color:var(--mut);font-size:.85rem}
+.add{margin-top:auto;border:2px solid var(--red);background:transparent;color:var(--red);border-radius:8px;padding:8px;font-weight:800}
+.add:hover{background:var(--red);color:#fff}
+.qty{margin-top:auto;display:flex;align-items:center;justify-content:space-between;background:var(--red);color:#fff;border-radius:8px}
+.qty button{background:none;border:0;color:#fff;font-size:1.3rem;font-weight:800;width:42px;height:38px}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+footer{max-width:1180px;margin:30px auto 0;padding:20px 16px 30px;color:var(--mut);font-size:.88rem;border-top:1px solid var(--line)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:none}
+.ov.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--card);z-index:41;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer.on{display:flex}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:1.15rem}
+.x{background:none;border:0;font-size:1.6rem;line-height:1}
+.db{flex:1;overflow:auto;padding:8px 16px}
+.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .e{font-size:2rem;width:46px;text-align:center}
+.row .t{flex:1;font-size:.92rem}
+.mini{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px}
+.mini button{background:none;border:0;width:30px;height:30px;font-weight:800}
+.mini span{min-width:22px;text-align:center}
+.df{border-top:1px solid var(--line);padding:14px 16px}
+.tot{display:flex;justify-content:space-between;margin:2px 0;color:var(--mut)}
+.tot.g{color:var(--ink);font-weight:900;font-size:1.15rem;margin-top:8px}
+.go{width:100%;margin-top:12px;background:var(--red);color:#fff;border:0;border-radius:8px;padding:13px;font-weight:800;font-size:1rem}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.modal{position:fixed;z-index:50;inset:0;display:none;place-items:center;padding:12px;overflow:auto}
+.modal.on{display:grid}
+.box{background:var(--card);border-radius:14px;width:min(560px,100%);padding:20px;max-height:100%;overflow:auto}
+.box h2{margin:0 0 12px}
+label{display:block;font-weight:700;font-size:.88rem;margin:10px 0 4px}
+.f{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.pay label{margin:0;border:2px solid var(--line);border-radius:10px;padding:10px;display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:700}
+.pay input{accent-color:var(--red)}
+.pay label:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,transparent)}
+.note{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:.88rem;margin-top:10px}
+.err{color:var(--red);font-size:.85rem;min-height:1.2em;margin-top:6px}
+.ok{text-align:center}
+.ok .e{font-size:3.5rem}
+@media(max-width:640px){.hero .big{display:none}.logo{font-size:1.15rem}.cartbtn span{display:none}.two,.pay{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.p .img{height:90px}}
+@media(prefers-reduced-motion:no-preference){.drawer.on{animation:in .22s ease-out}@keyframes in{from{transform:translateX(30px);opacity:0}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="logo">Mi<span>Mercado</span></div>
+  <form class="search" id="sf" role="search"><input id="q" type="search" placeholder="¿Qué estás buscando? Ej: leche, arroz, pollo" aria-label="Buscar productos"><button type="submit">Buscar</button></form>
+  <button class="cartbtn" id="openCart" aria-label="Abrir carrito">🛒 <span>Carrito</span><b id="cnt">0</b></button>
+</div></header>
+<div class="strip">Delivery gratis en compras desde S/ 120 · Ilo, Moquegua y alrededores</div>
+<main>
+  <section class="hero">
+    <div><h1>Tu súper completo, sin colas</h1><p>Frutas frescas, abarrotes, carnes y limpieza. Arma tu carrito y paga con Yape, Plin o tarjeta.</p><button class="cta" onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})">Ver ofertas</button></div>
+    <div class="big" aria-hidden="true">🛒</div>
+  </section>
+  <nav class="cats" id="cats" aria-label="Categorías"></nav>
+  <section><div class="grid" id="grid"></div><div class="empty" id="empty" hidden>No encontramos productos con esa búsqueda. Prueba con otra palabra.</div></section>
+</main>
+<footer>MiMercado Perú · Precios en soles (S/) incluyen IGV · Tienda de demostración: los pagos son simulados.</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito de compras">
+  <div class="dh"><h2>Tu carrito</h2><button class="x" id="closeCart" aria-label="Cerrar carrito">×</button></div>
+  <div class="db" id="items"></div>
+  <div class="df">
+    <div class="tot"><span>Subtotal</span><span id="sub">S/ 0.00</span></div>
+    <div class="tot"><span>Delivery</span><span id="ship">S/ 0.00</span></div>
+    <div class="tot g"><span>Total</span><span id="total">S/ 0.00</span></div>
+    <button class="go" id="checkout" disabled>Ir a pagar</button>
+  </div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box" id="box"></div></div>
+
+<script>
+const PRODUCTS=[
+{id:1,n:"Leche entera 1 L",c:"Lácteos",p:4.9,o:5.9,e:"🥛"},
+{id:2,n:"Queso fresco 250 g",c:"Lácteos",p:9.5,e:"🧀"},
+{id:3,n:"Yogurt natural 1 kg",c:"Lácteos",p:8.9,o:10.5,e:"🍶"},
+{id:4,n:"Huevos pardos x15",c:"Lácteos",p:13.9,e:"🥚"},
+{id:5,n:"Plátano de seda 1 kg",c:"Frutas y verduras",p:4.5,e:"🍌"},
+{id:6,n:"Palta fuerte 1 kg",c:"Frutas y verduras",p:11.9,o:13.9,e:"🥑"},
+{id:7,n:"Tomate italiano 1 kg",c:"Frutas y verduras",p:3.9,e:"🍅"},
+{id:8,n:"Limón sutil 1 kg",c:"Frutas y verduras",p:6.5,e:"🍋"},
+{id:9,n:"Zanahoria 1 kg",c:"Frutas y verduras",p:2.9,e:"🥕"},
+{id:10,n:"Pollo entero 1 kg",c:"Carnes",p:9.9,e:"🍗"},
+{id:11,n:"Bistec de res 500 g",c:"Carnes",p:21.9,o:24.9,e:"🥩"},
+{id:12,n:"Filete de pescado 500 g",c:"Carnes",p:17.5,e:"🐟"},
+{id:13,n:"Arroz extra 5 kg",c:"Abarrotes",p:24.9,o:27.9,e:"🍚"},
+{id:14,n:"Aceite vegetal 1 L",c:"Abarrotes",p:10.9,e:"🫒"},
+{id:15,n:"Fideo spaghetti 500 g",c:"Abarrotes",p:3.8,e:"🍝"},
+{id:16,n:"Azúcar rubia 1 kg",c:"Abarrotes",p:4.6,e:"🧂"},
+{id:17,n:"Pan de molde grande",c:"Panadería",p:8.5,e:"🍞"},
+{id:18,n:"Pan francés x10",c:"Panadería",p:4.0,e:"🥖"},
+{id:19,n:"Gaseosa 3 L",c:"Bebidas",p:11.9,o:13.5,e:"🥤"},
+{id:20,n:"Agua mineral 625 ml x6",c:"Bebidas",p:7.9,e:"💧"},
+{id:21,n:"Jugo de naranja 1 L",c:"Bebidas",p:6.9,e:"🧃"},
+{id:22,n:"Detergente 2 kg",c:"Limpieza",p:19.9,o:23.9,e:"🧴"},
+{id:23,n:"Papel higiénico x12",c:"Limpieza",p:17.9,e:"🧻"},
+{id:24,n:"Lavavajilla 900 g",c:"Limpieza",p:8.9,e:"🧽"}
+];
+const CATS=["Todos",...new Set(PRODUCTS.map(p=>p.c))];
+const FREE_SHIP=120,SHIP=8;
+let cart={},cat="Todos",query="";
+try{const s=JSON.parse(localStorage.getItem("mm_cart")||"{}");if(s&&typeof s==="object")cart=s}catch(e){}
+const $=id=>document.getElementById(id);
+const money=n=>"S/ "+n.toFixed(2);
+const save=()=>{try{localStorage.setItem("mm_cart",JSON.stringify(cart))}catch(e){}};
+const find=id=>PRODUCTS.find(p=>p.id==id);
+Object.keys(cart).forEach(k=>{if(!find(k))delete cart[k]});
+
+function renderCats(){$("cats").innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("")}
+function renderGrid(){
+  const q=query.toLowerCase();
+  const list=PRODUCTS.filter(p=>(cat==="Todos"||p.c===cat)&&p.n.toLowerCase().includes(q));
+  $("empty").hidden=list.length>0;
+  $("grid").innerHTML=list.map(p=>{
+    const n=cart[p.id]||0;
+    const off=p.o?Math.round((1-p.p/p.o)*100):0;
+    return `<article class="p">${off?`<span class="tag">-${off}%</span>`:""}
+      <div class="img" aria-hidden="true">${p.e}</div>
+      <small>${p.c}</small><h3>${p.n}</h3>
+      <div class="price"><b>${money(p.p)}</b>${p.o?`<s>${money(p.o)}</s>`:""}</div>
+      ${n?`<div class="qty"><button data-d="-1" data-id="${p.id}" aria-label="Quitar uno">−</button><span>${n}</span><button data-d="1" data-id="${p.id}" aria-label="Agregar uno">+</button></div>`
+        :`<button class="add" data-d="1" data-id="${p.id}">Agregar</button>`}</article>`}).join("");
+}
+function totals(){
+  let sub=0,cnt=0;
+  for(const id in cart){const p=find(id);if(p){sub+=p.p*cart[id];cnt+=cart[id]}}
+  const ship=sub===0?0:(sub>=FREE_SHIP?0:SHIP);
+  return{sub,cnt,ship,total:sub+ship};
+}
+function renderCart(){
+  const t=totals();
+  $("cnt").textContent=t.cnt;
+  $("sub").textContent=money(t.sub);
+  $("ship").textContent=t.sub===0?money(0):(t.ship?money(t.ship):"Gratis");
+  $("total").textContent=money(t.total);
+  $("checkout").disabled=t.cnt===0;
+  const ids=Object.keys(cart);
+  $("items").innerHTML=ids.length?ids.map(id=>{const p=find(id);return `<div class="row"><div class="e">${p.e}</div><div class="t"><b>${p.n}</b><br>${money(p.p)} c/u</div>
+    <div class="mini"><button data-d="-1" data-id="${id}" aria-label="Quitar uno">−</button><span>${cart[id]}</span><button data-d="1" data-id="${id}" aria-label="Agregar uno">+</button></div></div>`}).join("")
+    :`<div class="empty">Tu carrito está vacío. Agrega productos para empezar.</div>`;
+}
+function change(id,d){
+  const n=(cart[id]||0)+d;
+  if(n<=0)delete cart[id];else cart[id]=Math.min(n,20);
+  save();renderGrid();renderCart();
+}
+function openCart(on){$("drawer").classList.toggle("on",on);$("ov").classList.toggle("on",on)}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-d]");
+  if(b){change(b.dataset.id,+b.dataset.d);return}
+  const c=e.target.closest("[data-c]");
+  if(c){cat=c.dataset.c;renderCats();renderGrid()}
+});
+$("sf").addEventListener("submit",e=>{e.preventDefault();query=$("q").value.trim();renderGrid();$("grid").scrollIntoView({behavior:"smooth"})});
+$("q").addEventListener("input",e=>{query=e.target.value.trim();renderGrid()});
+$("openCart").onclick=()=>openCart(true);
+$("closeCart").onclick=()=>openCart(false);
+$("ov").onclick=()=>openCart(false);
+$("checkout").onclick=()=>{openCart(false);showCheckout()};
+
+function showModal(html){$("box").innerHTML=html;$("modal").classList.add("on")}
+function hideModal(){$("modal").classList.remove("on")}
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")hideModal()});
+
+function showCheckout(){
+  const t=totals();
+  showModal(`<h2 id="mt">Finalizar compra</h2>
+  <div class="two"><div><label for="nm">Nombre completo</label><input class="f" id="nm" autocomplete="name"></div>
+  <div><label for="ph">Celular</label><input class="f" id="ph" inputmode="numeric" maxlength="9" placeholder="9XXXXXXXX" autocomplete="tel"></div></div>
+  <label for="ad">Dirección de entrega</label><input class="f" id="ad" placeholder="Calle, número, distrito" autocomplete="street-address">
+  <label>Método de pago</label>
+  <div class="pay">
+    <label><input type="radio" name="pm" value="yape" checked> 📱 Yape</label>
+    <label><input type="radio" name="pm" value="plin"> 📲 Plin</label>
+    <label><input type="radio" name="pm" value="card"> 💳 Tarjeta</label>
+    <label><input type="radio" name="pm" value="cash"> 💵 Contra entrega</label>
+  </div>
+  <div id="pd"></div>
+  <div class="err" id="err" role="alert"></div>
+  <button class="go" id="pay">Pagar ${money(t.total)}</button>
+  <button class="go" style="background:transparent;color:var(--mut);margin-top:6px" id="cancel">Volver al carrito</button>`);
+  const upd=()=>{
+    const m=document.querySelector('input[name=pm]:checked').value;
+    $("pd").innerHTML=m==="card"
+      ?`<label for="cn">Número de tarjeta</label><input class="f" id="cn" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" autocomplete="cc-number">
+        <div class="two"><div><label for="ex">Vence (MM/AA)</label><input class="f" id="ex" maxlength="5" placeholder="MM/AA" autocomplete="cc-exp"></div>
+        <div><label for="cv">CVV</label><input class="f" id="cv" inputmode="numeric" maxlength="4" autocomplete="cc-csc"></div></div>
+        <div class="note">Demostración: no ingreses datos reales de tu tarjeta.</div>`
+      :m==="cash"?`<div class="note">Pagas en efectivo o con POS al recibir tu pedido. Ten el monto exacto: <b>${money(t.total)}</b>.</div>`
+      :`<div class="note">Yapea o Plinea <b>${money(t.total)}</b> al <b>999 888 777</b> (MiMercado Perú SAC) y confirma. Este número es de ejemplo.</div>`;
+  };
+  document.querySelectorAll("input[name=pm]").forEach(r=>r.onchange=upd);upd();
+  $("cancel").onclick=()=>{hideModal();openCart(true)};
+  $("pay").onclick=()=>{
+    const v=id=>($(id)?$(id).value.trim():"");
+    const m=document.querySelector('input[name=pm]:checked').value;
+    let msg="";
+    if(v("nm").length<3)msg="Escribe tu nombre completo.";
+    else if(!/^9\d{8}$/.test(v("ph")))msg="Ingresa un celular válido de 9 dígitos que empiece con 9.";
+    else if(v("ad").length<6)msg="Escribe una dirección de entrega.";
+    else if(m==="card"){
+      if(v("cn").replace(/\s/g,"").length<13)msg="Revisa el número de tarjeta.";
+      else if(!/^(0[1-9]|1[0-2])\/\d{2}$/.test(v("ex")))msg="La fecha debe tener el formato MM/AA.";
+      else if(v("cv").length<3)msg="Revisa el código CVV.";
+    }
+    if(msg){$("err").textContent=msg;return}
+    const code="MM-"+Math.random().toString(36).slice(2,8).toUpperCase();
+    const label={yape:"Yape",plin:"Plin",card:"Tarjeta",cash:"Contra entrega"}[m];
+    cart={};save();renderGrid();renderCart();
+    showModal(`<div class="ok"><div class="e">✅</div><h2 id="mt">¡Pedido confirmado!</h2>
+      <p>Gracias, ${v("nm").split(" ")[0]}. Tu código es <b>${code}</b>.</p>
+      <p>Total: <b>${money(t.total)}</b> · Pago: ${label}<br>Entrega en: ${v("ad")}</p>
+      <button class="go" id="done">Seguir comprando</button></div>`);
+    $("done").onclick=hideModal;
+  };
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){hideModal();openCart(false)}});
+renderCats();renderGrid();renderCart();
+</script>
+</body>
+</html>
