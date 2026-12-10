@@ -37,6 +37,7 @@ main{max-width:1180px;margin:auto;padding:16px}
 .chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:10px}
 .p{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;position:relative}
+.p .img img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}.row .e img{width:46px;height:46px;object-fit:contain}
 .p .img{height:110px;display:grid;place-items:center;font-size:3.6rem;background:var(--bg);border-radius:8px;margin-bottom:10px}
 .tag{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:99px}
 .p h3{margin:0;font-size:.95rem;line-height:1.25;min-height:2.4em}
@@ -121,30 +122,30 @@ label{display:block;font-weight:700;font-size:.88rem;margin:10px 0 4px}
 
 <script>
 const PRODUCTS=[
-{id:1,n:"Leche entera 1 L",c:"Lácteos",p:4.9,o:5.9,e:"🥛"},
-{id:2,n:"Queso fresco 250 g",c:"Lácteos",p:9.5,e:"🧀"},
-{id:3,n:"Yogurt natural 1 kg",c:"Lácteos",p:8.9,o:10.5,e:"🍶"},
-{id:4,n:"Huevos pardos x15",c:"Lácteos",p:13.9,e:"🥚"},
-{id:5,n:"Plátano de seda 1 kg",c:"Frutas y verduras",p:4.5,e:"🍌"},
-{id:6,n:"Palta fuerte 1 kg",c:"Frutas y verduras",p:11.9,o:13.9,e:"🥑"},
-{id:7,n:"Tomate italiano 1 kg",c:"Frutas y verduras",p:3.9,e:"🍅"},
-{id:8,n:"Limón sutil 1 kg",c:"Frutas y verduras",p:6.5,e:"🍋"},
-{id:9,n:"Zanahoria 1 kg",c:"Frutas y verduras",p:2.9,e:"🥕"},
-{id:10,n:"Pollo entero 1 kg",c:"Carnes",p:9.9,e:"🍗"},
-{id:11,n:"Bistec de res 500 g",c:"Carnes",p:21.9,o:24.9,e:"🥩"},
-{id:12,n:"El que es pescado 500 g",c:"Carnes",p:17.5,e:"🐟"},
-{id:13,n:"Arroz extra 5 kg",c:"Abarrotes",p:24.9,o:27.9,e:"🍚"},
-{id:14,n:"Aceite vegetal 1 L",c:"Abarrotes",p:10.9,e:"🫒"},
-{id:15,n:"Fideo spaghetti 500 g",c:"Abarrotes",p:3.8,e:"🍝"},
-{id:16,n:"Azúcar rubia 1 kg",c:"Abarrotes",p:4.6,e:"🧂"},
-{id:17,n:"Pan de molde grande",c:"Panadería",p:8.5,e:"🍞"},
-{id:18,n:"Pan francés x10",c:"Panadería",p:4.0,e:"🥖"},
-{id:19,n:"Gaseosa 3 L",c:"Bebidas",p:11.9,o:13.5,e:"🥤"},
-{id:20,n:"Agua mineral 625 ml x6",c:"Bebidas",p:7.9,e:"💧"},
-{id:21,n:"Jugo de naranja 1 L",c:"Bebidas",p:6.9,e:"🧃"},
-{id:22,n:"Detergente 2 kg",c:"Limpieza",p:19.9,o:23.9,e:"🧴"},
-{id:23,n:"Papel higiénico x12",c:"Limpieza",p:17.9,e:"🧻"},
-{id:24,n:"Lavavajilla 900 g",c:"Limpieza",p:8.9,e:"🧽"},
+{id:1,n:"Leche entera 1 L",c:"Lácteos",p:4.9,o:5.9,e:"🥛",i:"fotos/leche.jpg"},
+{id:2,n:"Queso fresco 250 g",c:"Lácteos",p:9.5,e:"🧀",i:"fotos/leche.jpg"},
+{id:3,n:"Yogurt natural 1 kg",c:"Lácteos",p:8.9,o:10.5,e:"🍶",i:"fotos/leche.jpg"},
+{id:4,n:"Huevos pardos x15",c:"Lácteos",p:13.9,e:"🥚",i:"fotos/leche.jpg"},
+{id:5,n:"Plátano de seda 1 kg",c:"Frutas y verduras",p:4.5,e:"🍌",i:"fotos/leche.jpg"},
+{id:6,n:"Palta fuerte 1 kg",c:"Frutas y verduras",p:11.9,o:13.9,e:"🥑",i:"fotos/leche.jpg"},
+{id:7,n:"Tomate italiano 1 kg",c:"Frutas y verduras",p:3.9,e:"🍅",i:"fotos/leche.jpg"},
+{id:8,n:"Limón sutil 1 kg",c:"Frutas y verduras",p:6.5,e:"🍋",i:"fotos/leche.jpg"},
+{id:9,n:"Zanahoria 1 kg",c:"Frutas y verduras",p:2.9,e:"🥕",i:"fotos/leche.jpg"},
+{id:10,n:"Pollo entero 1 kg",c:"Carnes",p:9.9,e:"🍗",i:"fotos/leche.jpg"},
+{id:11,n:"Bistec de res 500 g",c:"Carnes",p:21.9,o:24.9,e:"🥩",i:"fotos/leche.jpg"},
+{id:12,n:"El que es pescado 500 g",c:"Carnes",p:17.5,e:"🐟",i:"fotos/leche.jpg"},
+{id:13,n:"Arroz extra 5 kg",c:"Abarrotes",p:24.9,o:27.9,e:"🍚",i:"fotos/leche.jpg"},
+{id:14,n:"Aceite vegetal 1 L",c:"Abarrotes",p:10.9,e:"🫒",i:"fotos/leche.jpg"},
+{id:15,n:"Fideo spaghetti 500 g",c:"Abarrotes",p:3.8,e:"🍝",i:"fotos/leche.jpg"},
+{id:16,n:"Azúcar rubia 1 kg",c:"Abarrotes",p:4.6,e:"🧂",i:"fotos/leche.jpg"},
+{id:17,n:"Pan de molde grande",c:"Panadería",p:8.5,e:"🍞",i:"fotos/leche.jpg"},
+{id:18,n:"Pan francés x10",c:"Panadería",p:4.0,e:"🥖",i:"fotos/leche.jpg"},
+{id:19,n:"Gaseosa 3 L",c:"Bebidas",p:11.9,o:13.5,e:"🥤",i:"fotos/leche.jpg"},
+{id:20,n:"Agua mineral 625 ml x6",c:"Bebidas",p:7.9,e:"💧",i:"fotos/leche.jpg"},
+{id:21,n:"Jugo de naranja 1 L",c:"Bebidas",p:6.9,e:"🧃",i:"fotos/leche.jpg"},
+{id:22,n:"Detergente 2 kg",c:"Limpieza",p:19.9,o:23.9,e:"🧴",i:"fotos/leche.jpg"},
+{id:23,n:"Papel higiénico x12",c:"Limpieza",p:17.9,e:"🧻",i:"fotos/leche.jpg"},
+{id:24,n:"Lavavajilla 900 g",c:"Limpieza",p:8.9,e:"🧽",i:"fotos/leche.jpg"},
 ];
 const CATS=["Todos",...new Set(PRODUCTS.map(p=>p.c))];
 const FREE_SHIP=120,SHIP=8;
@@ -165,7 +166,7 @@ function renderGrid(){
     const n=cart[p.id]||0;
     const off=p.o?Math.round((1-p.p/p.o)*100):0;
     return `<article class="p">${off?`<span class="tag">-${off}%</span>`:""}
-      <div class="img" aria-hidden="true">${p.e}</div>
+      <div class="img">${p.i?`<img src="${p.i}" alt="${p.n}" loading="lazy">`:p.e}</div>
       <small>${p.c}</small><h3>${p.n}</h3>
       <div class="price"><b>${money(p.p)}</b>${p.o?`<s>${money(p.o)}</s>`:""}</div>
       ${n?`<div class="qty"><button data-d="-1" data-id="${p.id}" aria-label="Quitar uno">−</button><span>${n}</span><button data-d="1" data-id="${p.id}" aria-label="Agregar uno">+</button></div>`
@@ -185,7 +186,7 @@ function renderCart(){
   $("total").textContent=money(t.total);
   $("checkout").disabled=t.cnt===0;
   const ids=Object.keys(cart);
-  $("items").innerHTML=ids.length?ids.map(id=>{const p=find(id);return `<div class="row"><div class="e">${p.e}</div><div class="t"><b>${p.n}</b><br>${money(p.p)} c/u</div>
+  $("items").innerHTML=ids.length?ids.map(id=>{const p=find(id);return `<div class="row"><div class="e">${p.i?`<img src="${p.i}" alt="">`:p.e}</div><div class="t"><b>${p.n}</b><br>${money(p.p)} c/u</div>
     <div class="mini"><button data-d="-1" data-id="${id}" aria-label="Quitar uno">−</button><span>${cart[id]}</span><button data-d="1" data-id="${id}" aria-label="Agregar uno">+</button></div></div>`}).join("")
     :`<div class="empty">Tu carrito está vacío. Agrega productos para empezar.</div>`;
 }
