@@ -233,7 +233,7 @@ function showCheckout(){
         <div><label for="cv">CVV</label><input class="f" id="cv" inputmode="numeric" maxlength="4" autocomplete="cc-csc"></div></div>
         <div class="note">Demostración: no ingreses datos reales de tu tarjeta.</div>`
       :m==="cash"?`<div class="note">Pagas en efectivo o con POS al recibir tu pedido. Ten el monto exacto: <b>${money(t.total)}</b>.</div>`
-      :`<div class="note">Yapea o Plinea <b>${money(t.total)}</b> al <b>999 888 777</b> (MiMercado Perú SAC) y confirma. Este número es de ejemplo.</div>`;
+  :`<div class="note" style="text-align:center"><img src="fotos/qr-${m}.png" alt="QR de pago" style="width:200px;max-width:100%;border-radius:8px;background:#fff;padding:6px" onerror="this.style.display='none'"><br>Escanea y paga <b>${money(t.total)}</b> a nombre de <b>TU NOMBRE</b><br>Cel. <b>984692503 </b><br>Luego envíanos la captura del pago por WhatsApp.</div>`;;
   };
   document.querySelectorAll("input[name=pm]").forEach(r=>r.onchange=upd);upd();
   $("cancel").onclick=()=>{hideModal();openCart(true)};
