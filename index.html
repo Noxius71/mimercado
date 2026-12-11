@@ -103,6 +103,18 @@ label{display:block;font-weight:700;font-size:.88rem;margin:10px 0 4px}
 .det .feat{border-top:1px solid var(--line);margin-top:12px;padding-top:8px;font-size:.92rem}
 .det .buy{display:flex;gap:12px;align-items:center;margin-top:14px}
 .det .buy .go{margin:0;flex:1;border-radius:99px}
+.sim{background:var(--bg);border-radius:12px;padding:14px;margin-top:18px}
+.simh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.simh h3{margin:0;font-size:1.1rem}
+.simrow{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.sc{flex:0 0 150px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;font-size:.88rem}
+.sc:hover{border-color:var(--red)}
+.sc .si{height:100px;display:grid;place-items:center;font-size:2.8rem;background:#fff;border-radius:8px;margin-bottom:6px}
+.sc .si img{max-width:100%;max-height:100%;object-fit:contain}
+.sc small{color:var(--mut);font-size:.72rem;letter-spacing:.06em}
+.sc .sn{font-weight:700;min-height:2.4em;line-height:1.2}
+.sc b{color:var(--red)}
+.sc s{color:var(--mut);font-size:.8rem}
 @media(max-width:640px){.det{grid-template-columns:1fr}}
 @media(max-width:640px){.hero .big{display:none}.logo{font-size:1.15rem}.cartbtn span{display:none}.two,.pay{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.p .img{height:90px}}
 @media(prefers-reduced-motion:no-preference){.drawer.on{animation:in .22s ease-out}@keyframes in{from{transform:translateX(30px);opacity:0}}}
@@ -229,6 +241,12 @@ $("modal").addEventListener("click",e=>{if(e.target.id==="modal")hideModal()});
 
 const notes={};try{Object.assign(notes,JSON.parse(localStorage.getItem("mm_notes")||"{}"))}catch(e){}
 const esc=s=>String(s).replace(/</g,"&lt;");
+function simHTML(p){
+  const s=[...PRODUCTS.filter(x=>x.c===p.c&&x.id!==p.id),...PRODUCTS.filter(x=>x.c!==p.c)].slice(0,5);
+  return `<div class="sim"><div class="simh"><h3>Productos similares</h3><button class="chip" id="simAll">Ver todo</button></div><div class="simrow">`+
+  s.map(x=>`<article class="sc" data-sid="${x.id}"><div class="si">${x.i?`<img src="${x.i}" alt="${x.n}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${x.e}'))">`:x.e}</div><small>MI MERCADO</small><div class="sn">${x.n}</div><b>${money(x.p)}</b>${x.o?` <s>${money(x.o)}</s>`:""}</article>`).join("")+
+  `</div></div>`;
+}
 function showDetail(id){
   const p=find(id);if(!p)return;
   const off=p.o?Math.round((1-p.p/p.o)*100):0;
@@ -243,7 +261,8 @@ function showDetail(id){
     <div class="feat"><b>Características del producto</b><br>• Categoría: ${p.c}<br>• ${p.d||"Producto de consumo básico"}<br>• Entrega en Ilo y alrededores</div>
     <div class="buy"><div class="qty" style="min-width:130px"><button id="dm" aria-label="Quitar uno">−</button><span id="dq">1</span><button id="dp" aria-label="Agregar uno">+</button></div><button class="go" id="dadd">Agregar</button></div>
   </div></div>
-  <button class="go" style="background:transparent;color:var(--mut);margin-top:6px" id="dclose">Seguir comprando</button>`);
+  ${simHTML(p)}
+  <button class="go" style="background:transparent;color:var(--mut);margin-top:6px" id="dclose">Seguir comprando</button>`);  ${simHTML(p)}
   $("box").classList.add("wide");
   let q=1;
   $("cHome").onclick=hideModal;
@@ -251,6 +270,8 @@ function showDetail(id){
   $("dm").onclick=()=>{q=Math.max(1,q-1);$("dq").textContent=q};
   $("dp").onclick=()=>{q=Math.min(20,q+1);$("dq").textContent=q};
   $("dclose").onclick=hideModal;
+    $("simAll").onclick=()=>{hideModal();cat=p.c;renderCats();renderGrid();$("grid").scrollIntoView({behavior:"smooth"})};
+  document.querySelectorAll(".sc").forEach(c=>c.onclick=()=>{showDetail(c.dataset.sid);$("modal").scrollTop=0});
   $("dadd").onclick=()=>{
     const t=$("dn").value.trim();
     if(t)notes[p.id]=t;else delete notes[p.id];
