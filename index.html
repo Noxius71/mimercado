@@ -236,7 +236,12 @@ $("ov").onclick=()=>openCart(false);
 $("checkout").onclick=()=>{openCart(false);showCheckout()};
 
 function showModal(html){$("box").className="box";$("box").innerHTML=html;$("modal").classList.add("on")}
-function hideModal(){$("modal").classList.remove("on")}
+function hideModal(){
+  $("modal").classList.remove("on");
+  const n=history.state&&history.state.depth||0;
+  if(n>0)history.go(-n);
+  else if(/^#producto-/.test(location.hash))history.replaceState(null,"",location.pathname+location.search);
+}
 $("modal").addEventListener("click",e=>{if(e.target.id==="modal")hideModal()});
 
 const notes={};try{Object.assign(notes,JSON.parse(localStorage.getItem("mm_notes")||"{}"))}catch(e){}
@@ -247,8 +252,9 @@ function simHTML(p){
   s.map(x=>`<article class="sc" data-sid="${x.id}"><div class="si">${x.i?`<img src="${x.i}" alt="${x.n}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${x.e}'))">`:x.e}</div><small>MI MERCADO</small><div class="sn">${x.n}</div><b>${money(x.p)}</b>${x.o?` <s>${money(x.o)}</s>`:""}</article>`).join("")+
   `</div></div>`;
 }
-function showDetail(id){
+function showDetail(id,nopush){
   const p=find(id);if(!p)return;
+  if(!nopush){const n=(history.state&&history.state.depth||0)+1;history.pushState({depth:n},"","#producto-"+id)}
   const off=p.o?Math.round((1-p.p/p.o)*100):0;
   const img=p.i?`<img src="${p.i}" alt="${p.n}" onerror="this.replaceWith(document.createTextNode('${p.e}'))">`:p.e;
   showModal(`<div class="crumb"><a id="cHome">Inicio</a> › Supermercado › <a id="cCat">${p.c}</a> › ${p.n}</div>
@@ -337,8 +343,14 @@ function showCheckout(){
   };
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){hideModal();openCart(false)}});
-$("logoBtn").addEventListener("click",e=>{e.preventDefault();cat="Todos";query="";$("q").value="";hideModal();openCart(false);renderCats();renderGrid();window.scrollTo({top:0,behavior:"smooth"});});
+$("logoBtn").addEventListener("click",e=>{ ... });
 renderCats();renderGrid();renderCart();
+window.addEventListener("popstate",()=>{
+  const m=location.hash.match(/^#producto-(\d+)$/);
+  if(m&&find(m[1])){showDetail(m[1],true);$("modal").scrollTop=0}
+  else{$("modal").classList.remove("on")}
+});
+(()=>{const m=location.hash.match(/^#producto-(\d+)$/);if(m&&find(m[1]))showDetail(m[1],true)})();
 </script>
 </body>
 </html>
