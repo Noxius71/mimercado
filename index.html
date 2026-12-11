@@ -85,6 +85,25 @@ label{display:block;font-weight:700;font-size:.88rem;margin:10px 0 4px}
 .err{color:var(--red);font-size:.85rem;min-height:1.2em;margin-top:6px}
 .ok{text-align:center}
 .ok .e{font-size:3.5rem}
+.p .img,.p h3{cursor:pointer}
+.box.wide{width:min(860px,100%)}
+.crumb{font-size:.85rem;color:var(--mut);margin-bottom:12px}
+.crumb a{color:var(--mut);cursor:pointer;text-decoration:none}
+.crumb a:hover{color:var(--red)}
+.det{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.det .pic{background:#fff;border-radius:12px;display:grid;place-items:center;min-height:260px;font-size:8rem;padding:10px}
+.det .pic img{max-width:100%;max-height:340px;object-fit:contain}
+.det .brand{letter-spacing:.08em;font-size:.85rem;color:var(--mut)}
+.det h2{margin:4px 0 10px}
+.det .pr{display:flex;justify-content:space-between;align-items:center;margin:6px 0}
+.det .pr b{font-size:1.5rem;color:var(--red)}
+.det .pr s{color:var(--mut)}
+.det .off{background:#0a8bd6;color:#fff;font-weight:800;border-radius:6px;padding:2px 10px;font-size:.85rem}
+.det textarea{width:100%;min-height:80px;resize:vertical}
+.det .feat{border-top:1px solid var(--line);margin-top:12px;padding-top:8px;font-size:.92rem}
+.det .buy{display:flex;gap:12px;align-items:center;margin-top:14px}
+.det .buy .go{margin:0;flex:1;border-radius:99px}
+@media(max-width:640px){.det{grid-template-columns:1fr}}
 @media(max-width:640px){.hero .big{display:none}.logo{font-size:1.15rem}.cartbtn span{display:none}.two,.pay{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.p .img{height:90px}}
 @media(prefers-reduced-motion:no-preference){.drawer.on{animation:in .22s ease-out}@keyframes in{from{transform:translateX(30px);opacity:0}}}
 </style>
@@ -180,7 +199,7 @@ function renderCart(){
   $("total").textContent=money(t.total);
   $("checkout").disabled=t.cnt===0;
   const ids=Object.keys(cart);
-  $("items").innerHTML=ids.length?ids.map(id=>{const p=find(id);return `<div class="row"><div class="e">${p.i?`<img src="${p.i}" alt="">`:p.e}</div><div class="t"><b>${p.n}</b><br>${money(p.p)} c/u</div>
+  $("items").innerHTML=ids.length?ids.map(id=>{const p=find(id);return `<div class="row"><div class="e">${p.i?`<img src="${p.i}" alt="">`:p.e}</div><div class="t"><b>${p.n}</b><br>${money(p.p)} c/u${notes[id]?`<br><small>📝 ${esc(notes[id])}</small>`:""}</div>
     <div class="mini"><button data-d="-1" data-id="${id}" aria-label="Quitar uno">−</button><span>${cart[id]}</span><button data-d="1" data-id="${id}" aria-label="Agregar uno">+</button></div></div>`}).join("")
     :`<div class="empty">Tu carrito está vacío. Agrega productos para empezar.</div>`;
 }
@@ -204,10 +223,46 @@ $("closeCart").onclick=()=>openCart(false);
 $("ov").onclick=()=>openCart(false);
 $("checkout").onclick=()=>{openCart(false);showCheckout()};
 
-function showModal(html){$("box").innerHTML=html;$("modal").classList.add("on")}
+function showModal(html){$("box").className="box";$("box").innerHTML=html;$("modal").classList.add("on")}
 function hideModal(){$("modal").classList.remove("on")}
 $("modal").addEventListener("click",e=>{if(e.target.id==="modal")hideModal()});
 
+const notes={};try{Object.assign(notes,JSON.parse(localStorage.getItem("mm_notes")||"{}"))}catch(e){}
+const esc=s=>String(s).replace(/</g,"&lt;");
+function showDetail(id){
+  const p=find(id);if(!p)return;
+  const off=p.o?Math.round((1-p.p/p.o)*100):0;
+  const img=p.i?`<img src="${p.i}" alt="${p.n}" onerror="this.replaceWith(document.createTextNode('${p.e}'))">`:p.e;
+  showModal(`<div class="crumb"><a id="cHome">Inicio</a> › Supermercado › <a id="cCat">${p.c}</a> › ${p.n}</div>
+  <div class="det"><div class="pic">${img}</div><div>
+    <div class="brand">MI MERCADO</div><h2 id="mt">${p.n}</h2>
+    <div class="pr"><span style="color:var(--red)">Precio online</span><b>${money(p.p)}</b></div>
+    ${p.o?`<div class="pr"><span>Precio normal <s>${money(p.o)}</s></span><span class="off">-${off}%</span></div>`:""}
+    <label for="dn">¿Qué debemos considerar al comprar este producto?</label>
+    <textarea class="f" id="dn" maxlength="120" placeholder="Ej: tamaño, marca de preferencia, punto de madurez...">${esc(notes[p.id]||"")}</textarea>
+    <div class="feat"><b>Características del producto</b><br>• Categoría: ${p.c}<br>• ${p.d||"Producto de consumo básico"}<br>• Entrega en Ilo y alrededores</div>
+    <div class="buy"><div class="qty" style="min-width:130px"><button id="dm" aria-label="Quitar uno">−</button><span id="dq">1</span><button id="dp" aria-label="Agregar uno">+</button></div><button class="go" id="dadd">Agregar</button></div>
+  </div></div>
+  <button class="go" style="background:transparent;color:var(--mut);margin-top:6px" id="dclose">Seguir comprando</button>`);
+  $("box").classList.add("wide");
+  let q=1;
+  $("cHome").onclick=hideModal;
+  $("cCat").onclick=()=>{hideModal();cat=p.c;renderCats();renderGrid()};
+  $("dm").onclick=()=>{q=Math.max(1,q-1);$("dq").textContent=q};
+  $("dp").onclick=()=>{q=Math.min(20,q+1);$("dq").textContent=q};
+  $("dclose").onclick=hideModal;
+  $("dadd").onclick=()=>{
+    const t=$("dn").value.trim();
+    if(t)notes[p.id]=t;else delete notes[p.id];
+    try{localStorage.setItem("mm_notes",JSON.stringify(notes))}catch(e){}
+    cart[p.id]=Math.min(20,(cart[p.id]||0)+q);
+    save();renderGrid();renderCart();hideModal();openCart(true);
+  };
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest(".p .img,.p h3");if(!a)return;
+  const b=a.closest(".p").querySelector("[data-id]");if(b)showDetail(b.dataset.id);
+});
 function showCheckout(){
   const t=totals();
   showModal(`<h2 id="mt">Finalizar compra</h2>
