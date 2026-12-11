@@ -343,7 +343,7 @@ function showCheckout(){
   };
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){hideModal();openCart(false)}});
-$("logoBtn").addEventListener("click",e=>{ ... });
+$("logoBtn").addEventListener("click",e=>{e.preventDefault();cat="Todos";query="";$("q").value="";hideModal();openCart(false);renderCats();renderGrid();window.scrollTo({top:0,behavior:"smooth"});});
 renderCats();renderGrid();renderCart();
 window.addEventListener("popstate",()=>{
   const m=location.hash.match(/^#producto-(\d+)$/);
